@@ -88,7 +88,7 @@ function PlateCard({
 
       <figcaption className={masonry ? "mt-2 px-1" : "px-4 py-3.5"}>
         <p className="text-sm font-semibold text-foreground">{item.title}</p>
-        <p className="mt-1 text-xs leading-relaxed text-muted">{item.caption}</p>
+        <p className="mt-1 text-xs leading-relaxed break-keep text-muted">{item.caption}</p>
       </figcaption>
     </figure>
   );
@@ -114,7 +114,7 @@ function SectionHeader({
         <h3 className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-[1.75rem]">
           {section.title}
         </h3>
-        <p className="mt-2.5 text-sm leading-relaxed text-secondary">
+        <p className="mt-3 text-sm leading-[1.75] break-keep text-secondary">
           {section.summary}
         </p>
         <ul className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
@@ -264,7 +264,7 @@ function Lightbox({
 
       <div className="shrink-0 px-4 pb-4 pt-1 text-center sm:px-16" onClick={(e) => e.stopPropagation()}>
         <p className="text-sm font-semibold text-white">{item.title}</p>
-        <p className="mx-auto mt-1 max-w-2xl text-xs leading-relaxed text-white/65">
+        <p className="mx-auto mt-1 max-w-2xl text-xs leading-relaxed break-keep text-white/65">
           {item.caption}
         </p>
         <p className="mt-2 text-[11px] text-white/40">
@@ -327,7 +327,7 @@ export default function Gallery() {
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               작업 갤러리
             </h2>
-            <p className="mt-3 leading-relaxed text-secondary">
+            <p className="mt-4 text-[15px] leading-[1.75] break-keep text-secondary sm:text-base">
               반응형 프레임 설계와 HTML/CSS 하드코딩 퍼블리싱, Adobe XD 프로토타입 등
               지금의 웹앱 구현을 받쳐 온 대표 작업을 섹션별로 모은 아카이브입니다. 이미지를
               누르면 크게 볼 수 있습니다.
@@ -450,7 +450,7 @@ export default function Gallery() {
             );
           })}
         </div>
-        <p className="mt-16 text-center text-sm text-muted">
+        <p className="mt-16 text-center text-sm leading-relaxed break-keep text-muted">
           더 자세한 작업 과정과 표지는{" "}
           <a
             href="#portfolio-pdf"

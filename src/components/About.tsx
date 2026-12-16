@@ -26,7 +26,7 @@ export default function About() {
           </div>
 
           <div>
-            <div className="space-y-4 text-secondary leading-relaxed">
+            <div className="space-y-5 text-[15px] leading-[1.8] break-keep text-secondary sm:space-y-6 sm:text-base sm:leading-relaxed">
               {about.description.map((paragraph) => (
                 <p key={paragraph.slice(0, 24)}>{paragraph}</p>
               ))}
@@ -69,7 +69,9 @@ function SectionHeading({
       <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
         {title}
       </h2>
-      <p className="mt-3 text-secondary">{description}</p>
+      <p className="mt-3 text-[15px] leading-[1.75] break-keep text-secondary sm:text-base">
+        {description}
+      </p>
     </div>
   );
 }

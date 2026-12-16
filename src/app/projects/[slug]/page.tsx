@@ -77,24 +77,24 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   return (
-    <div className="px-6 py-24">
+    <div className="px-6 py-20 sm:py-24">
       <div className="mx-auto max-w-4xl">
         <BackToProjects />
 
         <div className="mt-8">
-          <div className="neu-raised rounded-2xl p-8 sm:p-12">
+          <div className="neu-raised rounded-2xl p-6 sm:p-12">
             <p className="text-sm font-medium uppercase tracking-[0.2em] text-accent">
               Case Study
             </p>
-            <h1 className="mt-3 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+            <h1 className="mt-3 text-3xl font-bold break-keep tracking-tight text-foreground sm:text-5xl">
               {project.title}
             </h1>
-            <p className="mt-4 text-lg leading-relaxed text-secondary">
+            <p className="mt-4 text-base leading-[1.75] break-keep text-secondary sm:text-lg">
               {project.description}
             </p>
           </div>
 
-          <dl className="mt-8 grid gap-4 sm:grid-cols-3">
+          <dl className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-3">
             {project.role && (
               <div className="rounded-xl border border-border bg-surface p-4">
                 <dt className="text-xs uppercase tracking-wider text-muted">역할</dt>
@@ -117,27 +117,31 @@ export default async function ProjectPage({
         </div>
 
         {project.problem && (
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold text-foreground">문제 정의</h2>
-            <p className="mt-4 leading-relaxed text-secondary">{project.problem}</p>
+          <section className="mt-14 sm:mt-16">
+            <h2 className="text-2xl font-bold break-keep text-foreground">문제 정의</h2>
+            <p className="mt-4 text-[15px] leading-[1.75] break-keep text-secondary sm:text-base">
+              {project.problem}
+            </p>
           </section>
         )}
 
         {project.solution && (
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold text-foreground">해결 방법</h2>
-            <p className="mt-4 leading-relaxed text-secondary">{project.solution}</p>
+          <section className="mt-14 sm:mt-16">
+            <h2 className="text-2xl font-bold break-keep text-foreground">해결 방법</h2>
+            <p className="mt-4 text-[15px] leading-[1.75] break-keep text-secondary sm:text-base">
+              {project.solution}
+            </p>
           </section>
         )}
 
         {project.process && (
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold text-foreground">시행착오와 개선 과정</h2>
-            <p className="mt-4 leading-relaxed text-secondary">
+          <section className="mt-14 sm:mt-16">
+            <h2 className="text-2xl font-bold break-keep text-foreground">시행착오와 개선 과정</h2>
+            <p className="mt-4 text-[15px] leading-[1.75] break-keep text-secondary sm:text-base">
               {project.process.intro}
             </p>
 
-            <ol className="mt-6 space-y-4">
+            <ol className="mt-7 space-y-5">
               {project.process.steps.map((step, index) => (
                 <li
                   key={`${step.stage}-${index}-${step.title}`}
@@ -157,7 +161,7 @@ export default async function ProjectPage({
                           {step.title}
                         </h3>
                       </div>
-                      <p className="mt-2.5 text-sm leading-relaxed text-secondary sm:text-[15px]">
+                      <p className="mt-3 text-sm leading-[1.75] break-keep text-secondary sm:text-[15px]">
                         {step.detail}
                       </p>
                     </div>
@@ -166,7 +170,7 @@ export default async function ProjectPage({
               ))}
             </ol>
 
-            <div className="mt-5 flex items-start gap-4 rounded-2xl border border-accent-border bg-accent-subtle p-5 sm:p-6">
+            <div className="mt-6 flex items-start gap-4 rounded-2xl border border-accent-border bg-accent-subtle p-5 sm:p-6">
               <span
                 className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-black"
                 aria-hidden="true"
@@ -189,7 +193,7 @@ export default async function ProjectPage({
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
                   개선 결과
                 </p>
-                <p className="mt-1.5 leading-relaxed text-foreground">
+                <p className="mt-2 text-[15px] leading-[1.75] break-keep text-foreground sm:text-base">
                   {project.process.result}
                 </p>
               </div>
@@ -198,9 +202,9 @@ export default async function ProjectPage({
         )}
 
         {project.gallery && project.gallery.length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold text-foreground">주요 UI</h2>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
+          <section className="mt-14 sm:mt-16">
+            <h2 className="text-2xl font-bold break-keep text-foreground">주요 UI</h2>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 sm:gap-6">
               {project.gallery.map((src, i) => (
                 <div
                   key={src + i}
@@ -218,11 +222,11 @@ export default async function ProjectPage({
         )}
 
         {project.keyFeatures && project.keyFeatures.length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold text-foreground">핵심 기능</h2>
-            <ul className="mt-4 space-y-3">
+          <section className="mt-14 sm:mt-16">
+            <h2 className="text-2xl font-bold break-keep text-foreground">핵심 기능</h2>
+            <ul className="mt-5 space-y-3.5">
               {project.keyFeatures.map((feature) => (
-                <li key={feature} className="flex items-start gap-3 text-secondary">
+                <li key={feature} className="flex items-start gap-3 text-[15px] leading-[1.75] break-keep text-secondary">
                   <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent" />
                   <span>{feature}</span>
                 </li>
@@ -232,11 +236,11 @@ export default async function ProjectPage({
         )}
 
         {project.designPoints && project.designPoints.length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold text-foreground">디자인 포인트</h2>
-            <ul className="mt-4 space-y-3">
+          <section className="mt-14 sm:mt-16">
+            <h2 className="text-2xl font-bold break-keep text-foreground">디자인 포인트</h2>
+            <ul className="mt-5 space-y-3.5">
               {project.designPoints.map((point) => (
-                <li key={point} className="flex items-start gap-3 text-secondary">
+                <li key={point} className="flex items-start gap-3 text-[15px] leading-[1.75] break-keep text-secondary">
                   <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent-soft" />
                   <span>{point}</span>
                 </li>
@@ -246,9 +250,9 @@ export default async function ProjectPage({
         )}
 
         {project.tech && project.tech.length > 0 && (
-          <section className="mt-12">
-            <h2 className="text-2xl font-bold text-foreground">사용 기술</h2>
-            <div className="mt-4 flex flex-wrap gap-2">
+          <section className="mt-14 sm:mt-16">
+            <h2 className="text-2xl font-bold break-keep text-foreground">사용 기술</h2>
+            <div className="mt-5 flex flex-wrap gap-2">
               {project.tech.map((item) => (
                 <span
                   key={item}
@@ -261,7 +265,7 @@ export default async function ProjectPage({
           </section>
         )}
 
-        <div className="mt-12 flex flex-wrap gap-4">
+        <div className="mt-14 flex flex-wrap gap-4 sm:mt-16">
           {project.href && project.href !== "#" && (
             <a
               href={project.href}
@@ -284,7 +288,7 @@ export default async function ProjectPage({
           )}
         </div>
 
-        <div className="mt-12 border-t border-border pt-8">
+        <div className="mt-14 border-t border-border pt-8 sm:mt-16">
           <BackToProjects />
         </div>
       </div>

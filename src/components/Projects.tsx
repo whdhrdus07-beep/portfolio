@@ -44,7 +44,7 @@ export default function Projects() {
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             주요 프로젝트
           </h2>
-          <p className="mt-3 text-secondary">
+          <p className="mt-4 text-[15px] leading-[1.75] break-keep text-secondary sm:text-base">
             반응형 프레임 설계와 HTML/CSS 하드코딩 퍼블리싱, 프로토타입으로 다져 온 기반 위에
             아이디어를 기획하고 필요한 데이터·기능을 직접 채워, AI 워크플로 기반의 구현·검수·배포
             전 과정을 관리·감독해 완성한 웹앱들입니다. 디자인 시안에 머무르지 않고 실제 업무에서
@@ -80,13 +80,13 @@ export default function Projects() {
               </div>
 
               <div className="flex flex-1 flex-col px-5 pt-5 pb-5">
-                <h3 className="text-lg font-semibold text-foreground">
+                <h3 className="text-lg font-semibold break-keep text-foreground">
                   {project.title}
                 </h3>
                 {project.role && (
-                  <p className="mt-1 text-xs text-muted">{project.role}</p>
+                  <p className="mt-1 text-xs break-keep text-muted">{project.role}</p>
                 )}
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-secondary">
+                <p className="mt-3 flex-1 text-sm leading-[1.7] break-keep text-secondary">
                   {project.description}
                 </p>
 
