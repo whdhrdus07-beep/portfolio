@@ -22,6 +22,31 @@ function StageBadge({ stage }: { stage: string }) {
   );
 }
 
+function BackToProjects({ className }: { className?: string }) {
+  return (
+    <Link
+      href="/#projects"
+      className={`inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent-soft ${className ?? ""}`}
+    >
+      <svg
+        className="h-4 w-4"
+        fill="none"
+        viewBox="0 0 24 24"
+        strokeWidth={2}
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
+        />
+      </svg>
+      전체 프로젝트로 돌아가기
+    </Link>
+  );
+}
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -54,26 +79,7 @@ export default async function ProjectPage({
   return (
     <div className="px-6 py-24">
       <div className="mx-auto max-w-4xl">
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-2 text-sm text-muted transition-colors hover:text-accent-soft"
-        >
-          <svg
-            className="h-4 w-4"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={2}
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
-            />
-          </svg>
-          전체 프로젝트로 돌아가기
-        </Link>
+        <BackToProjects />
 
         <div className="mt-8">
           <div className="neu-raised rounded-2xl p-8 sm:p-12">
@@ -276,6 +282,10 @@ export default async function ProjectPage({
               GitHub
             </a>
           )}
+        </div>
+
+        <div className="mt-12 border-t border-border pt-8">
+          <BackToProjects />
         </div>
       </div>
     </div>

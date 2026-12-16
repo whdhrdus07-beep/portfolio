@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { navLinks, siteConfig } from "@/data/portfolio";
 import ThemeToggle from "@/components/ThemeToggle";
 
@@ -43,13 +44,13 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a
-          href="#"
+        <Link
+          href="/"
           className="text-lg font-semibold tracking-tight text-foreground"
         >
           {siteConfig.name}
           <span className="text-accent">.</span>
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
