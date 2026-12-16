@@ -1,5 +1,6 @@
 export interface Project {
   title: string;
+  slug: string;
   description: string;
   tags: string[];
   href: string;
@@ -56,6 +57,7 @@ export const about = {
 export const projects: Project[] = [
   {
     title: "Todo App",
+    slug: "todo-app",
     description:
       "React + Vite + Tailwind CSS로 만든 할 일 관리 웹앱. " +
       "우선순위, 실시간 시계, 필터, localStorage 저장을 지원합니다.",
@@ -88,6 +90,7 @@ export const projects: Project[] = [
   },
   {
     title: "Brand Identity — Café Luna",
+    slug: "brand-identity-cafe-luna",
     description:
       "로컬 카페 브랜드 아이덴티티 디자인. " +
       "로고, 컬러 시스템, 메뉴판 및 SNS 템플릿을 제작했습니다.",
@@ -120,6 +123,7 @@ export const projects: Project[] = [
   },
   {
     title: "E-Commerce Web UI",
+    slug: "e-commerce-web-ui",
     description:
       "패션 브랜드 온라인 쇼핑몰 UI/UX 디자인. " +
       "모바일 퍼스트 레이아웃과 제품 상세 페이지를 설계했습니다.",
@@ -189,5 +193,6 @@ export const navLinks = [
   { href: "#about", label: "About" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
+  { href: "#gallery", label: "Gallery" },
   { href: "#contact", label: "Contact" },
 ];

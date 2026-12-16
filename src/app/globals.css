@@ -514,6 +514,35 @@ body {
   border-color: rgba(217, 119, 6, 0.35);
 }
 
+/* === Gallery Lightbox === */
+.gallery-lightbox {
+  animation: galleryFade 0.22s ease-out;
+}
+
+.gallery-lightbox-image {
+  animation: galleryZoom 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes galleryFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes galleryZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 /* === Full Portfolio Card (Dark mode translucent) === */
 [data-theme="dark"] .pdf-card {
   background: rgba(255, 255, 255, 0.04);

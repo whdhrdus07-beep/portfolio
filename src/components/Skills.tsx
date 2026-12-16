@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { skills } from "@/data/portfolio";
 import type { SkillItem } from "@/data/portfolio";
 
@@ -10,16 +10,20 @@ const GAP = 3;
 const STAGGER_DELAY = 80;
 const ANIM_DURATION = 400;
 
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const mq = window.matchMedia(REDUCED_MOTION_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+function getReducedMotion() {
+  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+}
+
 function usePrefersReducedMotion(): boolean {
-  const [prefers, setPrefers] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefers(mq.matches);
-    const handler = (e: MediaQueryListEvent) > setPrefers(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-  return prefers;
+  return useSyncExternalStore(subscribeReducedMotion, getReducedMotion, () => false);
 }
 
 function SkillDots({ percent, animated }: { percent: number; animated: boolean }) {
@@ -27,7 +31,10 @@ function SkillDots({ percent, animated }: { percent: number; animated: boolean }
   const reduced = usePrefersReducedMotion();
 
   return (
-    <div className="flex items-center" style={{ gap: GAP, height: DOT_SIZE }}>
+    <div
+      className="flex w-full items-center justify-between"
+      style={{ gap: GAP, height: DOT_SIZE }}
+    >
       {Array.from({ length: TOTAL_DOTS }).map((_, i) => {
         const isFilled = animated && i < filledCount;
         return (
@@ -46,40 +53,38 @@ function SkillDots({ percent, animated }: { percent: number; animated: boolean }
             }}
           />
         );
-      })
+      })}
     </div>
   );
 }
 
 function SkillCounter({ percent, animated }: { percent: number; animated: boolean }) {
-  const [displayed, setDisplayed] = useState(0);
+  const [counted, setCounted] = useState<number | null>(null);
   const reduced = usePrefersReducedMotion();
+  const running = animated && !reduced;
 
   useEffect(() => {
-    if (!animated) {
-      setDisplayed(percent);
-      return;
-    }
+    if (!running) return;
     const duration = 1200;
     const startTime = performance.now();
+    let frame = 0;
 
     function tick(now: number) {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplayed(Math.round(eased * percent));
-      if (progress < 1) requestAnimationFrame(tick);
+      setCounted(Math.round(eased * percent));
+      if (progress < 1) frame = requestAnimationFrame(tick);
     }
 
-    if (reduced) {
-      setDisplayed(percent);
-    } else {
-      requestAnimationFrame(tick);
-    }
-  }, [animated, percent]);
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [running, percent]);
+
+  const displayed = running ? counted ?? 0 : percent;
 
   return (
-    <span className="neu-raised flex h-9 w-12 items-center justify-center rounded-lg text-sm font-semibold tabular-nums text-accent">
+    <span className="neu-raised flex h-10 w-14 shrink-0 items-center justify-center rounded-lg bg-neutral-100/5 text-sm font-semibold tabular-nums leading-relaxed text-accent">
       {displayed}%
     </span>
   );
@@ -133,12 +138,15 @@ export default function Skills() {
               </h3>
               <ul className="space-y-4">
                 {group.items.map((item: SkillItem) => (
-                  <li key={item.name}>
-                    <div className="flex flex-col">
-                      <span className="text-sm text-[#666666]">{item.name}</span>
-                      <SkillCounter percent={item.percent} animated={visible} />
+                  <li key={item.name} className="flex items-center gap-4">
+                    {/* 왼쪽 열: 이름 + 게이지(도트) — 모든 행에서 같은 x에서 시작 */}
+                    <div className="flex min-w-0 flex-1 flex-col gap-2">
+                      <span className="truncate text-sm text-[#666666]">{item.name}</span>
+                      <SkillDots percent={item.percent} animated={visible} />
                     </div>
-                    <SkillDots percent={item.percent} animated={visible} />
+                    {/* 오른쪽 열: 퍼센트 배지 — 고정 폭, 두 줄 높이의 세로 가운데 */}
+                    <SkillCounter percent={item.percent} animated={visible} />
+                  </li>
                 ))}
               </ul>
             </div>

@@ -33,10 +33,6 @@ function ProjectThumbnail({ project }: { project: (typeof projects)[0] }) {
   );
 }
 
-function getProjectSlug(title: string) {
-  return title.toLowerCase().replace(/[^a-z0-9가-힣]/g, "-");
-}
-
 export default function Projects() {
   return (
     <section id="projects" className="px-6 py-28">
@@ -54,7 +50,7 @@ export default function Projects() {
         </div>
 
         {/* 모바일: 가로 스와이프 / PC: 그리드 */}
-        <div className="mt-12 -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 md:gap-6 lg:grid-cols-3" style={{ overscrollBehaviorX: 'contain', overscrollBehaviorY: 'none' } as any}>
+        <div className="mt-12 -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:pb-0 md:gap-6 lg:grid-cols-3" style={{ overscrollBehaviorX: "contain", overscrollBehaviorY: "none" }}>
           {projects.map((project) => (
             <article
               key={project.title}
@@ -97,7 +93,7 @@ export default function Projects() {
 
                 <div className="mt-5 flex gap-3 text-sm">
                   <a
-                    href={`/projects/${getProjectSlug(project.title)}`}
+                    href={`/projects/${project.slug}`}
                     className="font-medium text-accent transition-colors hover:text-accent-hover"
                   >
                     Case Study &rarr;
