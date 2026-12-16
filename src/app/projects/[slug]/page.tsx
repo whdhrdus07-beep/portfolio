@@ -4,6 +4,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
+function StageBadge({ stage }: { stage: string }) {
+  const isTrial = stage.includes("시행착오");
+  const isImprove = stage.includes("개선");
+  const tone = isTrial
+    ? "border-border bg-background text-muted"
+    : isImprove
+      ? "border-transparent bg-accent text-black"
+      : "border-accent-border bg-accent-subtle text-accent";
+
+  return (
+    <span
+      className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-wide ${tone}`}
+    >
+      {stage}
+    </span>
+  );
+}
+
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -103,6 +121,73 @@ export default async function ProjectPage({
           <section className="mt-12">
             <h2 className="text-2xl font-bold text-foreground">해결 방법</h2>
             <p className="mt-4 leading-relaxed text-secondary">{project.solution}</p>
+          </section>
+        )}
+
+        {project.process && (
+          <section className="mt-12">
+            <h2 className="text-2xl font-bold text-foreground">시행착오와 개선 과정</h2>
+            <p className="mt-4 leading-relaxed text-secondary">
+              {project.process.intro}
+            </p>
+
+            <ol className="mt-6 space-y-4">
+              {project.process.steps.map((step, index) => (
+                <li
+                  key={`${step.stage}-${index}-${step.title}`}
+                  className="rounded-2xl border border-border bg-surface p-5 sm:p-6"
+                >
+                  <div className="flex items-start gap-4">
+                    <span
+                      className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-background font-mono text-xs font-semibold text-muted"
+                      aria-hidden="true"
+                    >
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                        <StageBadge stage={step.stage} />
+                        <h3 className="text-base font-semibold leading-snug text-foreground sm:text-lg">
+                          {step.title}
+                        </h3>
+                      </div>
+                      <p className="mt-2.5 text-sm leading-relaxed text-secondary sm:text-[15px]">
+                        {step.detail}
+                      </p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-5 flex items-start gap-4 rounded-2xl border border-accent-border bg-accent-subtle p-5 sm:p-6">
+              <span
+                className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-black"
+                aria-hidden="true"
+              >
+                <svg
+                  className="h-4 w-4"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth={2.5}
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M4.5 12.75l6 6 9-13.5"
+                  />
+                </svg>
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                  개선 결과
+                </p>
+                <p className="mt-1.5 leading-relaxed text-foreground">
+                  {project.process.result}
+                </p>
+              </div>
+            </div>
           </section>
         )}
 
