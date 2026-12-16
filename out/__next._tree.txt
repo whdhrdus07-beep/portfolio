@@ -7,4 +7,4 @@
 :HL["/projects/ai-atelier.webp","image"]
 :HL["/projects/font-atelier.webp","image"]
 :HL["/projects/kkoma-promptkit.webp","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"7wsz6BVu4_KzHKw7VTPB1"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}},"staleTime":300,"buildId":"Gdnc_GwlTAOoCEQvg-zla"}
