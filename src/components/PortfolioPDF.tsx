@@ -83,7 +83,7 @@ export default function PortfolioPDF() {
                 </a>
               </div>
 
-              <p className="mt-5 text-xs text-muted">
+              <p className="mt-5 text-xs text-secondary">
                 40페이지 · PDF 9.3MB ·{" "}
                 <a
                   href="#gallery"
