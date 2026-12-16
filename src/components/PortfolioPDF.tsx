@@ -83,7 +83,7 @@ export default function PortfolioPDF() {
                 </a>
               </div>
 
-              <p className="mt-5 text-xs text-faint">
+              <p className="mt-5 text-xs text-muted">
                 40페이지 · PDF 9.3MB ·{" "}
                 <a
                   href="#gallery"
@@ -103,7 +103,7 @@ export default function PortfolioPDF() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="2024 김경환 포트폴리오 PDF 열기"
-                  className="group relative block w-[min(360px,78vw)] -rotate-1 overflow-hidden rounded-lg border border-border bg-white shadow-2xl shadow-black/30 transition-transform duration-500 hover:-translate-y-1 hover:rotate-0"
+                  className="group relative block w-[min(400px,80vw)] -rotate-1 overflow-hidden rounded-lg border border-border bg-white shadow-2xl shadow-black/30 transition-transform duration-500 hover:-translate-y-1 hover:rotate-0"
                 >
                   <img
                     src="/portfolio-cover.webp"

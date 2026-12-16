@@ -45,7 +45,15 @@ export default function Projects() {
             주요 프로젝트
           </h2>
           <p className="mt-3 text-secondary">
-            문제를 정의하고, 설계하고, 구현한 작업들입니다.
+            문제를 정의하고, 설계하고, 구현한 작업들입니다. PDF 포트폴리오에 담은
+            섹션별 작업은{" "}
+            <a
+              href="#gallery"
+              className="font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:text-accent-hover"
+            >
+              갤러리
+            </a>
+            에서 이어서 볼 수 있습니다.
           </p>
         </div>
 

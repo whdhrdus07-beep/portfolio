@@ -262,12 +262,12 @@ function Lightbox({
         </button>
       </div>
 
-      <div className="px-4 pb-5 pt-1 text-center sm:px-16" onClick={(e) => e.stopPropagation()}>
+      <div className="shrink-0 px-4 pb-4 pt-1 text-center sm:px-16" onClick={(e) => e.stopPropagation()}>
         <p className="text-sm font-semibold text-white">{item.title}</p>
         <p className="mx-auto mt-1 max-w-2xl text-xs leading-relaxed text-white/65">
           {item.caption}
         </p>
-        <p className="mt-3 text-[11px] text-white/40">
+        <p className="mt-2 text-[11px] text-white/40">
           ← → 다음 이미지 · ESC 닫기{item.page ? ` · PDF p.${item.page}` : ""}
         </p>
       </div>
