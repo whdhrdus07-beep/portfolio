@@ -240,7 +240,7 @@ function Lightbox({
         <img
           src={item.src}
           alt={`${item.sectionTitle} — ${item.title}`}
-          className="gallery-lightbox-image max-h-full max-w-full rounded-lg object-contain shadow-2xl shadow-black/60"
+          className="gallery-lightbox-image max-h-[calc(100dvh-15rem)] max-w-full rounded-lg object-contain shadow-2xl shadow-black/60"
         />
 
         <button
