@@ -61,13 +61,17 @@ export const about = {
       "실제 업무에서 바로 쓰는 웹앱과 자동화 도구를 기획·디자인·구현·배포까지 직접 하고 있습니다. " +
       "리소스 탐색을 자동화한 Free Hub, 모션 레시피 스튜디오 Cut Atelier, 실무 AI 스킬을 정리한 AI Atelier, " +
       "폰트 검수 도구 Font Atelier, 콘텐츠 제작을 돕는 Kkoma Promptkit, 할 일 관리 앱 Todo App이 그 결과물입니다.",
+    "또한 제페토(ZEPETO) 크리에이터로 팔로워 55K 규모의 채널을 꾸리며 30여 개의 월드를 직접 제작·운영했고, " +
+      "크리에이터 클래스 강의도 진행했습니다. 가상 공간에서 사용자들이 반응하고 콘텐츠가 흘러가는 방식을 " +
+      "직접 만들어 온 경험은, 보기 좋은 시각 디자인을 넘어 사용자 반응과 콘텐츠 흐름을 읽는 " +
+      "디자인·마케팅 역량으로 이어지고 있습니다.",
     "사용자 경험과 시각적 완성도를 모두 중요하게 생각하며, 클라이언트와의 소통으로 문제를 정의하고 " +
       "디자인에서 구현까지 한 흐름으로 이어지는 실무형 솔루션을 제안합니다.",
   ],
   highlights: [
     { label: "경력", value: "1.8+ years" },
     { label: "위치", value: "Ulsan, Korea" },
-    { label: "관심 분야", value: "Visual Design · Web Publishing · AI Automation" },
+    { label: "관심 분야", value: "Visual Design · Content Marketing · AI Automation" },
   ],
 };
 
