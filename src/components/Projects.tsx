@@ -45,8 +45,10 @@ export default function Projects() {
             주요 프로젝트
           </h2>
           <p className="mt-3 text-secondary">
-            문제를 정의하고, 설계하고, 구현한 작업들입니다. PDF 포트폴리오에 담은
-            섹션별 작업은{" "}
+            반응형 프레임 설계와 HTML/CSS 하드코딩 퍼블리싱, 프로토타입으로 다져 온 기반 위에
+            현대적인 웹 기술과 AI 워크플로를 더해 직접 구현하고 배포한 웹앱들입니다. 디자인
+            시안에 머무르지 않고 실제 업무에서 바로 쓰는 도구를 만듭니다. 프레임 설계와 앱
+            프로토타입 같은 섹션별 작업은{" "}
             <a
               href="#gallery"
               className="font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:text-accent-hover"

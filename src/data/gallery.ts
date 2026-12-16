@@ -71,8 +71,10 @@ export const gallerySections: GallerySection[] = [
     summary:
       "아파트 관리 서비스를 브랜드부터 앱 화면까지 설계한 팀 프로젝트입니다. " +
       "경비실 재방송·관리비·커뮤니티라는 세 가지 생활 문제에서 출발해 " +
-      "브랜드 아이덴티티, 유저 플로우, 화면 디자인을 한 흐름으로 정리했습니다.",
-    meta: ["팀 프로젝트", "2021.03 – 2021.06", "브랜드 전략 / 디자인 / 목업"],
+      "브랜드 아이덴티티, 유저 플로우, 화면 디자인을 한 흐름으로 정리했고, " +
+      "Adobe XD로 화면 간 이동과 인터랙션을 직접 연결한 인터랙티브 시뮬레이션으로 완성했습니다. " +
+      "시뮬레이션으로 쌓은 사용자 흐름 설계가 지금은 실제로 동작하는 웹앱을 직접 구현하는 기반이 되었습니다.",
+    meta: ["팀 프로젝트", "브랜드 전략 / 디자인 / 목업", "Adobe XD 인터랙티브 시뮬레이션"],
     tools: ["Adobe XD", "Photoshop", "Illustrator"],
     items: [
       {
@@ -161,8 +163,9 @@ export const gallerySections: GallerySection[] = [
     summary:
       "상품을 쉽고 빠르게 만나야 하는 쇼핑몰의 목적에 맞춰, 콘텐츠 홍보는 줄이고 " +
       "상품 페이지 중심으로 재구성한 이마트 웹 리뉴얼입니다. " +
-      "디자인부터 HTML/CSS 웹 코딩까지 직접 진행했습니다.",
-    meta: ["개인 프로젝트", "2022.02", "UI/UX / 디자인 / 웹 코딩"],
+      "반응형 프레임을 직접 설계하고 HTML/CSS 마크업을 하드코딩으로 퍼블리싱해, " +
+      "디자인부터 웹 구조 구현까지 직접 진행했습니다.",
+    meta: ["개인 프로젝트", "UI/UX / 디자인", "반응형 프레임 · HTML/CSS 하드코딩"],
     tools: ["Photoshop", "HTML", "CSS", "JavaScript"],
     items: [
       {
@@ -195,8 +198,10 @@ export const gallerySections: GallerySection[] = [
     tabLabel: "EMART MALL",
     summary:
       "카테고리별 상품 노출과 인기 상품 우선 배치로 사용자가 원하는 상품에 " +
-      "빠르게 닿도록 설계한 이마트몰 웹 리뉴얼입니다.",
-    meta: ["개인 프로젝트", "2022.02", "UI/UX / 디자인 / 웹 코딩"],
+      "빠르게 닿도록 설계한 이마트몰 웹 리뉴얼입니다. " +
+      "프레임 설계부터 HTML/CSS 하드코딩 마크업까지 직접 퍼블리싱해 " +
+      "쇼핑몰의 정보 구조와 레이아웃을 웹에서 그대로 구현했습니다.",
+    meta: ["개인 프로젝트", "UI/UX / 디자인", "HTML/CSS 하드코딩 마크업"],
     tools: ["Photoshop", "HTML", "CSS", "JavaScript"],
     items: [
       {
@@ -219,8 +224,10 @@ export const gallerySections: GallerySection[] = [
     tabLabel: "CJ MALL",
     summary:
       "반응형이 없던 사이트를 태블릿·모바일까지 확장하고, " +
-      "쇼핑몰이라는 성격을 살려 브랜드 컬러를 곳곳에 배치한 리뉴얼입니다.",
-    meta: ["개인 프로젝트", "2021.09", "UI/UX / 디자인 / 웹 코딩"],
+      "쇼핑몰이라는 성격을 살려 브랜드 컬러를 곳곳에 배치한 리뉴얼입니다. " +
+      "브레이크포인트별 반응형 프레임을 직접 짜고 HTML/CSS를 하드코딩으로 퍼블리싱하며 " +
+      "화면 크기에 따른 구조 변화를 손으로 검증했습니다.",
+    meta: ["개인 프로젝트", "반응형 웹 설계", "HTML/CSS 하드코딩 퍼블리싱"],
     tools: ["Photoshop", "HTML", "CSS", "JavaScript"],
     items: [
       {
@@ -249,7 +256,7 @@ export const gallerySections: GallerySection[] = [
     summary:
       "이커머스 프로모션 배너 디자인 모음입니다. " +
       "기획 의도를 한 장에 담아내는 카피 배치와 제품 이미지 보정을 중심으로 작업했습니다.",
-    meta: ["개인 작업", "2022", "배너 디자인"],
+    meta: ["개인 작업", "배너 디자인", "Photoshop · Illustrator"],
     tools: ["Photoshop", "Illustrator"],
     layout: "masonry",
     items: [
@@ -309,7 +316,7 @@ export const gallerySections: GallerySection[] = [
     summary:
       "옛날 칼국수 식당을 현대식으로 재해석한 브랜딩 작업입니다. " +
       "면과 그릇을 단순한 도형으로 정리해 로고·명함·간판·시트까지 확장했습니다.",
-    meta: ["개인 프로젝트", "2021.03", "브랜딩 로고 / 목업"],
+    meta: ["개인 프로젝트", "브랜딩 로고 / 목업"],
     tools: ["Illustrator", "Photoshop"],
     items: [
       {

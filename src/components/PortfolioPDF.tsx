@@ -102,12 +102,12 @@ export default function PortfolioPDF() {
                   href="/portfolio.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="2024 김경환 포트폴리오 PDF 열기"
+                  aria-label="김경환 포트폴리오 PDF 열기"
                   className="group relative block w-[min(400px,80vw)] -rotate-1 overflow-hidden rounded-lg border border-border bg-white shadow-2xl shadow-black/30 transition-transform duration-500 hover:-translate-y-1 hover:rotate-0"
                 >
                   <img
                     src="/portfolio-cover.webp"
-                    alt="2024 김경환 포트폴리오 표지"
+                    alt="김경환 포트폴리오 표지"
                     width={1200}
                     height={849}
                     loading="lazy"

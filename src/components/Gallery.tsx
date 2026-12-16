@@ -328,8 +328,9 @@ export default function Gallery() {
               작업 갤러리
             </h2>
             <p className="mt-3 leading-relaxed text-secondary">
-              2024 포트폴리오에 담은 작업을 섹션별로 나눠 모았습니다. 이미지를 누르면
-              크게 볼 수 있습니다.
+              반응형 프레임 설계와 HTML/CSS 하드코딩 퍼블리싱, Adobe XD 프로토타입 등
+              지금의 웹앱 구현을 받쳐 온 대표 작업을 섹션별로 모은 아카이브입니다. 이미지를
+              누르면 크게 볼 수 있습니다.
             </p>
           </div>
           <p className="rounded-full border border-border px-4 py-2 text-xs text-muted">
