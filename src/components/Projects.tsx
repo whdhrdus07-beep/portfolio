@@ -46,9 +46,9 @@ export default function Projects() {
           </h2>
           <p className="mt-3 text-secondary">
             반응형 프레임 설계와 HTML/CSS 하드코딩 퍼블리싱, 프로토타입으로 다져 온 기반 위에
-            현대적인 웹 기술과 AI 워크플로를 더해 직접 구현하고 배포한 웹앱들입니다. 디자인
-            시안에 머무르지 않고 실제 업무에서 바로 쓰는 도구를 만듭니다. 프레임 설계와 앱
-            프로토타입 같은 섹션별 작업은{" "}
+            아이디어를 기획하고 필요한 데이터·기능을 직접 채워, AI 워크플로 기반의 구현·검수·배포
+            전 과정을 관리·감독해 완성한 웹앱들입니다. 디자인 시안에 머무르지 않고 실제 업무에서
+            바로 쓰는 도구를 만듭니다. 프레임 설계와 앱 프로토타입 같은 섹션별 작업은{" "}
             <a
               href="#gallery"
               className="font-medium text-accent underline decoration-accent/30 underline-offset-4 transition-colors hover:text-accent-hover"

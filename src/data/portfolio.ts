@@ -42,8 +42,9 @@ export const siteConfig = {
   name: "김경환",
   title: "웹 \xB7 시각 디자인",
   tagline:
-    "브랜드의 본질을 시각 언어로 번역하고, " +
-    "시안에 머무르지 않고 실제 업무에 쓰이는 웹앱과 자동화 도구까지 직접 구현·배포합니다.",
+    "브랜드의 본질을 시각 언어로 번역하고, 시안에 머무르지 않고 " +
+    "아이디어 기획부터 필요한 데이터·기능을 채워 AI 워크플로 기반의 구현·검수·배포 전 과정을 관리·감독해 " +
+    "실제 업무에 쓰이는 웹앱과 자동화 도구로 완성합니다.",
   email: "whdhrdus07@gmail.com",
   github: "https://github.com/whdhrdus07-beep/todo-app",
   linkedin: "https://linkedin.com/in/kyunghwankim",
@@ -58,7 +59,8 @@ export const about = {
       "Adobe XD로 화면 간 흐름을 직접 연결한 인터랙티브 시뮬레이션 MYAPT APP 프로젝트를 거치며 " +
       "웹 구조와 사용자 흐름의 기본기를 탄탄히 다져 왔습니다.",
     "이제는 그 기반 위에 현대적인 웹 기술과 AI 워크플로를 결합해, 시안에 머무르지 않고 " +
-      "실제 업무에서 바로 쓰는 웹앱과 자동화 도구를 기획·디자인·구현·배포까지 직접 하고 있습니다. " +
+      "실제 업무에서 바로 쓰는 웹앱과 자동화 도구를 만들고 있습니다. 아이디어를 기획하고 필요한 데이터·기능·콘텐츠를 채우며, " +
+      "AI 워크플로 기반의 구현·검수·배포 전 과정을 관리·감독해 실제 서비스로 완성합니다. " +
       "리소스 탐색을 자동화한 Free Hub, 모션 레시피 스튜디오 Cut Atelier, 실무 AI 스킬을 정리한 AI Atelier, " +
       "폰트 검수 도구 Font Atelier, 콘텐츠 제작을 돕는 Kkoma Promptkit, 할 일 관리 앱 Todo App이 그 결과물입니다.",
     "또한 제페토(ZEPETO) 크리에이터로 팔로워 55K 규모의 채널을 꾸리며 30여 개의 월드를 직접 제작·운영했고, " +
@@ -66,9 +68,9 @@ export const about = {
       "직접 만들어 온 경험은, 보기 좋은 시각 디자인을 넘어 사용자 반응과 콘텐츠 흐름을 읽는 " +
       "디자인·마케팅 역량으로 이어지고 있습니다.",
     "사용자 경험과 시각적 완성도를 모두 중요하게 생각하며, 클라이언트와의 소통으로 문제를 정의하고 " +
-      "디자인에서 구현까지 한 흐름으로 이어지는 실무형 솔루션을 제안합니다.",
+      "기획·디자인부터 AI 구현 관리·감독까지 한 흐름으로 이어지는 실무형 솔루션을 제안합니다.",
     "함께 일하게 될 팀에서 반복되는 공정 중 효율화·자동화할 수 있는 부분이나, 실무에 도움이 되는 " +
-      "저작권 걱정 없는 사내 프리웨어 도구가 필요하다면 퇴근 후에도 직접 제작해 기여하고 싶습니다.",
+      "저작권 걱정 없는 사내 프리웨어 도구가 필요하다면 퇴근 후에도 아이디어를 내고 AI 워크플로로 제작해 기여하고 싶습니다.",
   ],
   highlights: [
     { label: "경력", value: "1.8+ years" },
@@ -89,7 +91,7 @@ export const projects: Project[] = [
     href: "https://todo-app-hawni.vercel.app",
     github: "https://github.com/whdhrdus07-beep/todo-app",
     color: "from-primary/15 to-primary-soft/10",
-    role: "UI/UX Designer & Frontend Developer",
+    role: "아이디어 기획 · UI/UX 디렉팅 · AI 구현 관리·감독",
     duration: "2주",
     client: "개인 프로젝트",
     problem:
@@ -168,7 +170,7 @@ export const projects: Project[] = [
     href: "https://whdhrdus07-beep.github.io/free-hub/",
     github: "https://github.com/whdhrdus07-beep/free-hub",
     color: "from-primary/15 to-primary-soft/10",
-    role: "기획 · UI/UX 디자인 · 프론트엔드 개발",
+    role: "서비스 기획 · 정보 구조 설계 · AI 구현 관리·감독",
     duration: "약 3주 (운영 중)",
     client: "개인 프로젝트 · 디자인 실무 도구",
     problem:
@@ -254,7 +256,7 @@ export const projects: Project[] = [
     href: "https://whdhrdus07-beep.github.io/cut-atelier/",
     github: "https://github.com/whdhrdus07-beep/cut-atelier",
     color: "from-primary/15 to-primary-soft/10",
-    role: "기획 · UI/UX 디자인 · 프론트엔드 개발",
+    role: "아이디어 기획 · UI/UX 디렉팅 · AI 구현 관리·감독",
     duration: "약 2주 (운영 중)",
     client: "개인 프로젝트 · 모션 그래픽 실무 도구",
     problem:
@@ -341,7 +343,7 @@ export const projects: Project[] = [
     href: "https://whdhrdus07-beep.github.io/ai-atelier/",
     github: "https://github.com/whdhrdus07-beep/ai-atelier",
     color: "from-primary/15 to-primary-soft/10",
-    role: "기획 · 데이터 정리 · UI/UX 디자인 · 프론트엔드 개발",
+    role: "아이디어 기획 · 스킬 데이터 설계 · AI 구현 관리·감독",
     duration: "약 1주 (운영 중)",
     client: "개인 프로젝트 · AI 자동화 실무 도구",
     problem:
@@ -419,7 +421,7 @@ export const projects: Project[] = [
     href: "https://whdhrdus07-beep.github.io/font-atelier/",
     github: "https://github.com/whdhrdus07-beep/font-atelier",
     color: "from-primary/15 to-primary-soft/10",
-    role: "기획 · UI/UX 디자인 · 프론트엔드 개발",
+    role: "아이디어 기획 · UI/UX 디렉팅 · AI 구현 관리·감독",
     duration: "약 1주 (운영 중)",
     client: "개인 프로젝트 · 타이포그래피 검수 도구",
     problem:
@@ -503,7 +505,7 @@ export const projects: Project[] = [
     href: "https://whdhrdus07-beep.github.io/kkoma-promptkit/",
     github: "https://github.com/whdhrdus07-beep/kkoma-promptkit",
     color: "from-primary/15 to-primary-soft/10",
-    role: "기획 · UI/UX 디자인 · 프론트엔드 개발",
+    role: "서비스 기획 · 프롬프트·콘텐츠 설계 · AI 구현 관리·감독",
     duration: "약 2주 (지속 고도화)",
     client: "개인 프로젝트 · 콘텐츠 제작 도구",
     problem:
