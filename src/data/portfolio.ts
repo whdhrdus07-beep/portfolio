@@ -648,6 +648,15 @@ export const skills = [
       { name: "Prototyping", percent: 85 },
     ],
   },
+  {
+    category: "AI 활용 · 이해도",
+    items: [
+      { name: "AI Workflow / Automation", percent: 90 },
+      { name: "Prompt Engineering", percent: 90 },
+      { name: "AI Web App Directing", percent: 88 },
+      { name: "Claude Code / GPT", percent: 90 },
+    ],
+  },
 ];
 
 // 순서: About → Skills → Projects → Contact

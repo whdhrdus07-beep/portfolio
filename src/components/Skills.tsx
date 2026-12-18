@@ -117,17 +117,17 @@ export default function Skills() {
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl">
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-accent">
-            Skills
+            Proficiency
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            기술 스택
+            기술 · 툴 이해도
           </h2>
           <p className="mt-3 text-secondary">
-            프로젝트에서 사용해 온 기술과 도구들입니다.
+            프로젝트에서 사용해 온 도구와 AI의 실무 이해도입니다.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
           {skills.map((group) => (
             <div
               key={group.category}
@@ -152,6 +152,11 @@ export default function Skills() {
             </div>
           ))}
         </div>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed break-keep text-secondary">
+          AI 활용 · 이해도 항목은 아이디어 기획 · 데이터/기능 설계 · AI 구현 관리·감독의 흐름으로
+          운영 중인 웹앱 6종과 AI 스킬 88개, 자동화 파이프라인 12개를 직접 만들어 온 경험을
+          기준으로 정리했습니다.
+        </p>
       </div>
     </section>
   );
