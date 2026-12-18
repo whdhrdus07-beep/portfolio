@@ -122,7 +122,7 @@ export default function Contact() {
                     </span>
                   </div>
                   <span
-                    className={`ml-auto shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all duration-300 ${
+                    className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all duration-300 ${
                       kakaoCopied
                         ? "bg-accent text-black"
                         : "border border-foreground/15 text-foreground/70 group-hover/kakao:border-accent/40 group-hover/kakao:text-accent"
