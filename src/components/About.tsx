@@ -1,4 +1,4 @@
-import { about } from "@/data/portfolio";
+import { about, approach } from "@/data/portfolio";
 
 export default function About() {
   return (
@@ -45,6 +45,36 @@ export default function About() {
                 </div>
               ))}
             </dl>
+          </div>
+        </div>
+
+        <div className="mt-16 border-t border-border pt-12 sm:mt-20 sm:pt-14">
+          <div className="max-w-2xl">
+            <p className="text-sm font-medium uppercase tracking-[0.2em] text-accent">
+              Approach
+            </p>
+            <h3 className="mt-3 text-2xl font-bold tracking-tight break-keep text-foreground sm:text-3xl">
+              AI 시대에 일하는 기준
+            </h3>
+            <p className="mt-3 text-[15px] leading-[1.75] break-keep text-secondary sm:text-base">
+              {approach.description}
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 sm:gap-5">
+            {approach.items.map((item) => (
+              <div key={item.title} className="neu-raised rounded-2xl p-5 sm:p-6">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                  {item.label}
+                </p>
+                <h4 className="mt-2 text-base font-semibold break-keep text-foreground sm:text-lg">
+                  {item.title}
+                </h4>
+                <p className="mt-3 text-sm leading-[1.75] break-keep text-secondary sm:text-[15px]">
+                  {item.detail}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
