@@ -50,6 +50,7 @@ export const siteConfig = {
   linkedin: "https://linkedin.com/in/kyunghwankim",
   resumeUrl: "#",
   phone: "010-9362-2979",
+  kakao: "sam345",
 };
 
 export const about = {

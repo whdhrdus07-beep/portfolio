@@ -3,12 +3,34 @@
 import { FormEvent, useState, useRef, useEffect } from "react";
 import { siteConfig } from "@/data/portfolio";
 
-// 향후 카카오톡 링크만 이 값만 교체하면 됨
-const KAKAOTALK_LINK = "#";
-
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
+  const [kakaoCopied, setKakaoCopied] = useState(false);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  async function handleCopyKakao() {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(siteConfig.kakao);
+      } else {
+        const textarea = document.createElement("textarea");
+        textarea.value = siteConfig.kakao;
+        textarea.setAttribute("readonly", "");
+        textarea.style.position = "fixed";
+        textarea.style.opacity = "0";
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+      }
+      setKakaoCopied(true);
+      if (copyTimer.current) clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(() => setKakaoCopied(false), 2500);
+    } catch {
+      setKakaoCopied(false);
+    }
+  }
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -33,6 +55,7 @@ export default function Contact() {
   useEffect(() => {
     return () => {
       if (resetTimer.current) clearTimeout(resetTimer.current);
+      if (copyTimer.current) clearTimeout(copyTimer.current);
     };
   }, []);
 
@@ -83,20 +106,37 @@ export default function Contact() {
                 </a>
               </li>
               <li>
-                <a
-                  href={KAKAOTALK_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 text-foreground transition-colors hover:text-accent"
+                <button
+                  type="button"
+                  onClick={handleCopyKakao}
+                  aria-label={`카카오톡 아이디 ${siteConfig.kakao} 복사`}
+                  className="group/kakao flex w-full items-center gap-3 text-left text-foreground transition-colors hover:text-accent"
                 >
-                  <span className="neu-raised flex h-10 w-10 items-center justify-center rounded-lg text-accent" aria-hidden="true">
+                  <span className="neu-raised flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-accent" aria-hidden="true">
                     <KakaoIcon />
                   </span>
-                  <div className="flex flex-col">
+                  <div className="flex min-w-0 flex-col">
                     <span className="text-xs text-foreground">KakaoTalk</span>
-                    <span className="text-sm font-medium text-foreground">채팅 문의</span>
+                    <span className="text-sm font-medium text-foreground">
+                      {siteConfig.kakao}
+                    </span>
                   </div>
-                </a>
+                  <span
+                    className={`ml-auto shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium transition-all duration-300 ${
+                      kakaoCopied
+                        ? "bg-accent text-black"
+                        : "border border-foreground/15 text-foreground/70 group-hover/kakao:border-accent/40 group-hover/kakao:text-accent"
+                    }`}
+                  >
+                    {kakaoCopied ? "복사 완료!" : "복사"}
+                  </span>
+                </button>
+                <p className="mt-2 pl-[52px] text-xs leading-relaxed text-foreground/60">
+                  아이디를 복사해 카카오톡 친구 검색에 붙여 넣으면 바로 연결됩니다.
+                </p>
+                <span className="sr-only" role="status" aria-live="polite">
+                  {kakaoCopied ? "카카오톡 아이디가 복사되었습니다." : ""}
+                </span>
               </li>
             </ul>
           </div>
@@ -128,7 +168,7 @@ export default function Contact() {
                   type="email"
                   required
                   className="neu-inset mt-2 w-full rounded-lg px-4 py-3 text-foreground outline-none transition-all focus:border-accent/50 focus:ring-1 focus:ring-accent/50"
-                  placeholder="you@gmail.com"
+                  placeholder="이메일 주소를 입력해 주세요"
                 />
               </div>
               <div>
